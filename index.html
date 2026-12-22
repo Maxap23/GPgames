@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>G-P Games</title>
+<meta name="claude:search" content="G-P Games is a family game console for phones, tablets and TVs: fourteen kid-friendly games for 1 to 4 players that you control by moving in front of the camera, or by touch. Includes Critter Pals, a huge cooperative creature-collecting world with 150 critters, training, hats, trading and melding, plus bubble popping, picture painting, ten-level bike racing, Copy Moves, Critter Launch, a Science Lab, and preschool-to-elementary learning questions in English and Spanish. Original upbeat fantasy-style soundtrack, high-score lists and pause/music controls in every game.">
+<meta name="theme-color" content="#bfe9ff">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<div id="fx"></div>
+<div id="whoosh"></div>
+<div id="cursors"></div>
+<div id="pip"><canvas id="pipCv" width="160" height="120"></canvas></div>
+<div id="toast"></div>
+<div class="ov" id="count"></div>
+<div class="ov" id="results"></div>
+
+<!-- SETUP: players + controls -->
+<section class="screen on" id="s-setup">
+  <div class="corner"><button class="hbtn sm lang" data-mc="lang">EN</button><button class="hbtn sm" data-mc="set">⚙️</button></div>
+  <h1 class="logo">G-P <i data-nt>Games</i></h1>
+  <div class="setrow">
+    <div class="setcol">
+      <h2>How many players?</h2>
+      <div class="nbtns" id="nBtns"></div>
+      <div id="pTiles"></div>
+      <div class="tag">Tap a picture to pick your animal</div>
+    </div>
+    <div class="setcol">
+      <h2>How do you play?</h2>
+      <div class="row">
+        <button class="pill blue" id="camBtn">📷 Camera</button>
+        <button class="pill green" id="touchBtn">👆 Touch</button>
+      </div>
+      <div class="camgrid">
+        <div class="camL"><canvas id="camPrev" width="320" height="240"></canvas><div id="meters"></div></div>
+        <div class="camR">
+          <div id="camMsg">Camera mode: stand in your colored box and wave!</div>
+          <div class="row"><button class="pill" id="trkBtn">🧍 Body tracking</button><button class="pill blue" id="calBtn">🎯 Calibrate</button></div>
+          <div class="row sensrow">
+            <button class="hbtn sm" id="sensDn">➖</button><span class="tag" id="sensTxt">Sensitivity 3</span><button class="hbtn sm" id="sensUp">➕</button>
+            <button class="hbtn sm" id="flipBtn">🔄</button><button class="hbtn sm" id="fsBtn">⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="pill green go" id="playBtn">▶️ Play!</button>
+</section>
+
+<!-- HUB -->
+<section class="screen" id="s-hub">
+  <div class="topbar">
+    <div class="chips" id="hubChips"></div>
+    <div class="hub-title"><h1 class="logo">G-P <i data-nt>Games</i></h1></div>
+    <div class="chips ctl"><button class="hbtn sm" data-mc="slow">🐢</button><button class="hbtn sm" data-mc="mus">🎵</button><button class="hbtn sm" data-mc="fast">🐇</button><button class="hbtn sm" data-mc="voice">🔊</button><button class="hbtn sm lang" data-mc="lang">EN</button><button class="hbtn sm" data-mc="hof">🏆</button><button class="hbtn sm" data-mc="set">⚙️</button></div>
+  </div>
+  <div id="tiles"></div>
+</section>
+
+<div id="gameScreens"></div>
+
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/es.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pose.js"></script>
+<script src="js/input.js"></script>
+<script src="js/buddy.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/calib.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/critters.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game-critter.js"></script>
+<script src="js/critter-home.js"></script>
+<script src="js/games-arcade.js"></script>
+<script src="js/games-board.js"></script>
+<script src="js/games-move.js"></script>
+<script src="js/game-paint.js"></script>
+<script src="js/game-race.js"></script>
+<script src="js/game-copy.js"></script>
+<script src="js/game-launch.js"></script>
+<script src="js/game-science.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
