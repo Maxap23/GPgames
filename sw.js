@@ -3,18 +3,18 @@
      (so a new version arrives the next time the game is opened).
    - The body-tracking library and model (about 6 MB, from jsDelivr and Google storage) are cached once, separately.
    - The Google font is cached the first time it loads (the game also looks fine without it). */
-const CACHE = 'gp-games-v9', POSE = 'gp-pose-v1', FONT = 'gp-font-v1';
+const CACHE = 'gp-games-v10', POSE = 'gp-pose-v1', FONT = 'gp-font-v1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const ks = await caches.keys(), broken = ks.some(k => /^gp-games-v[1-8]$/.test(k));
+    const ks = await caches.keys(), broken = ks.some(k => /^gp-games-v[1-9]$/.test(k));
     await Promise.all(ks.filter(k => ![CACHE, POSE, FONT].includes(k)).map(k => caches.delete(k)));
     await self.clients.claim();
     /* coming from an older upload: refresh the open page once so the new game shows by itself */
-    if (broken) for (const c of await self.clients.matchAll({ type: 'window' })) { try { await c.navigate(c.url); } catch (err) {} }
+    if (broken) for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {});   // not awaited: the page can only load once this step is over
   })());
 });
 const keep = (name, req) => caches.open(name).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; })));
